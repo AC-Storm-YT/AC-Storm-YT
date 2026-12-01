@@ -17,7 +17,7 @@ I started coding in **Visual Basic in 2014**, moved to **C# in 2017**, and picke
 
 ## Projects
 
-### [Rocket Swap](https://rocketswap.dev/)
+### [Rocket Swap](https://github.com/RocketSwapDev/RocketSwap)
 
 Rocket Swap is my biggest project to date, and our Discord community has grown to **over 14,000 members**.
 
