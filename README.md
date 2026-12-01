@@ -19,7 +19,7 @@ I started coding in **Visual Basic in 2014**, moved to **C# in 2017**, and picke
 
 ### [Rocket Swap](https://github.com/RocketSwapDev/RocketSwap)
 
-Rocket Swap is my biggest project to date, and our Discord community has grown to **over 14,000 members**.
+Rocket Swap is my biggest project to date, and our Discord community has grown to **over 15,000 members**.
 
 I built Rocket Swap to manage Rocket League cosmetic mods on Windows. You can import and organize mods, generate local visual swaps, and pick which ones to use before launch. When you close the game, Rocket Swap restores the clean files.
 
