@@ -42,7 +42,7 @@ I built [Kintsugi](https://github.com/AC-Storm-YT/Kintsugi) to troubleshoot and 
 
 <img src="./assets/stats.svg" width="100%" alt="Størm’s yearly GitHub activity and public repository totals" />
 <img src="./assets/contributions.svg" width="100%" alt="Daily contributions over the past year, arranged by week" />
-<img src="./assets/languages.svg" width="100%" alt="Languages by share of code bytes in Størm’s public, non-fork repositories" />
+<img src="./assets/languages.svg" width="100%" alt="Languages by share of code bytes in public, non-fork repositories, including Rocket Swap" />
 
 ## What’s on my desk
 

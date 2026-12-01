@@ -8,10 +8,10 @@ function query(document, variables) {
     encoding: 'utf8',
     maxBuffer: 8 * 1024 * 1024
   });
-  return JSON.parse(response).data.user;
+  return JSON.parse(response).data;
 }
 
-const { contributionsCollection: activity } = query(`
+const { user: { contributionsCollection: activity } } = query(`
   query ($login: String!) {
     user(login: $login) {
       contributionsCollection {
@@ -26,7 +26,7 @@ const { contributionsCollection: activity } = query(`
 const repos = [];
 let cursor = null;
 do {
-  const { repositories } = query(`
+  const { user: { repositories } } = query(`
     query ($login: String!, $cursor: String) {
       user(login: $login) {
         repositories(first: 50, after: $cursor, privacy: PUBLIC, ownerAffiliations: OWNER) {
@@ -124,9 +124,22 @@ Object.values(levels).forEach((color, index) => heatBody.push(rect(660 + index *
 const heatmap = panel('Contributions', period(range[0]) + ' – ' + period(range.at(-1)), 234, heatBody,
   `${fmt(calendar.totalContributions)} contributions on ${activeDays} days over the last year.`);
 
+const { repository: rocketSwap } = query(`
+  query ($owner: String!, $name: String!) {
+    repository(owner: $owner, name: $name) {
+      isPrivate isFork
+      languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
+        totalSize edges { size node { name } }
+      }
+    }
+  }`, { owner: 'RocketSwapDev', name: 'RocketSwap' });
+const includesRocketSwap = rocketSwap && !rocketSwap.isPrivate && !rocketSwap.isFork;
+const languageRepos = repos.filter(repo => !repo.isFork);
+if (includesRocketSwap) languageRepos.push(rocketSwap);
+
 const bytes = new Map();
 let total = 0;
-for (const repo of repos.filter(repo => !repo.isFork)) {
+for (const repo of languageRepos) {
   total += repo.languages.totalSize;
   for (const { size, node } of repo.languages.edges) bytes.set(node.name, (bytes.get(node.name) ?? 0) + size);
 }
@@ -147,8 +160,11 @@ shown.forEach(([name, value], index) => {
     label(x + 372, y, (share * 100).toFixed(1) + '%', 'name', 'end'));
 });
 if (!shown.length) langBody.push(label(31,100,'No classified code in public repositories yet.'));
+const languageSource = includesRocketSwap
+  ? 'GitHub Linguist code bytes · Includes RocketSwapDev/RocketSwap.'
+  : 'Share of code bytes reported by GitHub Linguist.';
 const languages = panel('Languages', 'Public, non-fork repositories', 230,
-  [...langBody, label(31,210,'Share of code bytes reported by GitHub Linguist.','note')],
+  [...langBody, label(31,210,languageSource,'note')],
   shown.map(([name, size]) => name + ' ' + (size / total * 100).toFixed(1) + '%').join(', ') || 'No classified code.');
 
 for (const [name, svg] of Object.entries({ stats, contributions: heatmap, languages })) {
